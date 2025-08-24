@@ -145,62 +145,64 @@ export default function Ootd() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <Header title="OOTD" showBack backTo="/" />
+    <div className="min-h-screen bg-mesh">
+      <Header title="📸 OOTD Feed" showBack backTo="/" />
       
-      <main className="max-w-3xl mx-auto px-6 py-8 space-y-8">
+      <main className="max-w-4xl mx-auto px-6 py-8 space-y-8">
         {/* Upload Card */}
-        <div className="card">
-          <h2 className="text-xl font-semibold text-neutral-900 mb-6">Post Your OOTD</h2>
+        <div className="glass-card">
+          <h2 className="section-header flex items-center gap-2 mb-0">
+            🔥 Drop Your OOTD
+          </h2>
           
           <div className="space-y-4">
             {/* Image Upload */}
             <div>
-              <label htmlFor="ootd-image-upload" className="block text-sm font-medium text-neutral-700 mb-2">
-                Upload your outfit photo
+              <label htmlFor="ootd-image-upload" className="block text-sm font-bold text-neutral-800 mb-3">
+                📷 Show Off Your Fit
               </label>
               <div className="relative">
-                <Camera className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                <Camera className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-500" />
                 <input
                   type="file"
                   id="ootd-image-upload"
                   accept="image/*"
                   onChange={handleFileChange}
-                  className="input-field pl-10 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
+                  className="input-field pl-12 font-medium file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-gradient-to-r file:from-primary-100 file:to-accent-100 file:text-primary-700 hover:file:from-primary-200 hover:file:to-accent-200 transition-all duration-300"
                 />
               </div>
             </div>
 
             {/* Caption */}
             <div>
-              <label htmlFor="caption" className="block text-sm font-medium text-neutral-700 mb-2">
-                Caption
+              <label htmlFor="caption" className="block text-sm font-bold text-neutral-800 mb-3">
+                ✍️ Tell Your Story
               </label>
               <textarea
                 id="caption"
                 value={uploadData.caption}
                 onChange={(e) => setUploadData(prev => ({ ...prev, caption: e.target.value }))}
-                className="input-field resize-none"
+                className="input-field resize-none font-medium text-lg"
                 rows={3}
-                placeholder="Describe your outfit..."
+                placeholder="This look is giving... ✨💅🔥"
               />
             </div>
 
             {/* Platform Selector */}
             <div>
-              <label htmlFor="ootd-platform" className="block text-sm font-medium text-neutral-700 mb-2">
-                Platform for similar items
+              <label htmlFor="ootd-platform" className="block text-sm font-bold text-neutral-800 mb-3">
+                🛍️ Shop Similar Vibes On
               </label>
               <select
                 id="ootd-platform"
                 value={uploadData.platform}
                 onChange={(e) => setUploadData(prev => ({ ...prev, platform: e.target.value as Platform }))}
-                className="input-field"
+                className="input-field font-semibold text-lg"
               >
-                <option value="google_shopping">Google Shopping</option>
-                <option value="myntra">Myntra</option>
-                <option value="amazon">Amazon</option>
-                <option value="flipkart">Flipkart</option>
+                <option value="google_shopping">🌍 Google Shopping (Global)</option>
+                <option value="myntra">👗 Myntra (Trendy)</option>
+                <option value="amazon">📦 Amazon (Everything)</option>
+                <option value="flipkart">🛍️ Flipkart (Local)</option>
               </select>
             </div>
 
@@ -208,16 +210,18 @@ export default function Ootd() {
             <button
               onClick={handleUpload}
               disabled={loading || !selectedFile || !uploadData.caption.trim()}
-              className="btn-primary w-full"
+              className="btn-primary w-full text-lg font-bold py-4 transform hover:scale-105 transition-all duration-300"
             >
-              {loading ? 'Posting...' : 'Post OOTD + Find Similar'}
+              {loading ? '🚀 Posting...' : '🚀 Post & Shop Similar'}
             </button>
           </div>
         </div>
 
         {/* OOTD Feed */}
         <div>
-          <h2 className="text-xl font-semibold text-neutral-900 mb-6">OOTD Feed</h2>
+          <h2 className="section-header flex items-center gap-2">
+            📸 The Feed
+          </h2>
           
           {ootdLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -232,61 +236,61 @@ export default function Ootd() {
               ))}
             </div>
           ) : ootdItems.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-neutral-400 mb-4">
-                <Camera className="w-16 h-16 mx-auto" />
+            <div className="text-center py-16">
+              <div className="text-primary-300 mb-6">
+                <Camera className="w-20 h-20 mx-auto animate-bounce" />
               </div>
-              <h3 className="text-lg font-medium text-neutral-900 mb-2">No OOTDs yet</h3>
-              <p className="text-neutral-500">Be the first to share your outfit!</p>
+              <h3 className="text-2xl font-bold text-neutral-800 mb-3">No fits posted yet! 😭</h3>
+              <p className="text-lg text-neutral-600 font-medium">Be the first to serve looks! 💅✨</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {ootdItems.map((ootd) => (
-                <div key={ootd._id} className="card-hover group">
-                  <div className="relative aspect-square overflow-hidden rounded-xl mb-4">
+                <div key={ootd._id} className="glass-card group hover:shadow-neon transition-all duration-300">
+                  <div className="relative aspect-square overflow-hidden rounded-2xl mb-4">
                     <img
                       src={ootd.imageUrl}
                       alt={ootd.caption}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       onError={(e) => {
                         e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik04MCAxMDBDODAgODkuNTQ0IDg4LjU0NCA4MSA5OSA4MUMxMDkuNDU2IDgxIDExOCA4OS41NDQgMTE4IDEwMEMxMTggMTEwLjQ1NiAxMDkuNDU2IDExOSA5OSAxMTlDODguNTQ0IDExOSA4MCAxMTAuNDU2IDgwIDEwMFoiIGZpbGw9IiNEMTQwMzYiLz4KPHBhdGggZD0iTTEwMCAxMzBDMTAwIDEzMCA5MCAxNDAgODAgMTQwQzcwIDE0MCA2MCAxMzAgNjAgMTMwVjExMEM2MCAxMTAgNzAgMTAwIDgwIDEwMEM5MCAxMDAgMTAwIDExMCAxMDAgMTEwVjEzMFoiIGZpbGw9IiNEMTQwMzYiLz4KPC9zdmc+';
                       }}
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200 flex items-center justify-center">
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex gap-2">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+                      <div className="flex gap-3">
                         <button
                           onClick={() => handleShopSimilar(ootd)}
-                          className="p-2 bg-white rounded-full hover:bg-neutral-100 transition-colors duration-200"
+                          className="p-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-2xl hover:from-primary-600 hover:to-accent-600 transition-all duration-300 transform hover:scale-110 shadow-lg font-bold"
                           aria-label="Shop similar items"
                         >
-                          <ShoppingBag className="w-4 h-4 text-neutral-700" />
+                          <ShoppingBag className="w-5 h-5" />
                         </button>
                         <button
                           onClick={() => handleDeleteOotd(ootd._id)}
-                          className="p-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors duration-200"
+                          className="p-3 bg-red-500 text-white rounded-2xl hover:bg-red-600 transition-all duration-300 transform hover:scale-110 shadow-lg"
                           aria-label="Delete OOTD"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-5 h-5" />
                         </button>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="space-y-2">
-                    <p className="text-neutral-900 line-clamp-2">
-                      {ootd.caption}
+                  <div className="space-y-3">
+                    <p className="text-neutral-900 line-clamp-2 font-medium text-lg">
+                      {ootd.caption} 💜
                     </p>
                     {ootd.createdAt && (
-                      <p className="text-sm text-neutral-500">
-                        {new Date(ootd.createdAt).toLocaleDateString()}
+                      <p className="text-sm text-neutral-600 font-semibold">
+                        📅 {new Date(ootd.createdAt).toLocaleDateString()}
                       </p>
                     )}
                     {ootd.colors && ootd.colors.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-2">
                         {ootd.colors.map((color, index) => (
                           <span
                             key={index}
-                            className="px-2 py-1 bg-neutral-100 text-neutral-600 text-xs rounded-full"
+                            className="px-3 py-1 bg-gradient-to-r from-primary-100 to-accent-100 text-primary-700 text-xs font-bold rounded-full border border-primary-200"
                           >
                             {color}
                           </span>
@@ -303,13 +307,17 @@ export default function Ootd() {
         {/* Wishlist Section */}
         {wishlistItems.length > 0 && (
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <Heart className="w-5 h-5 text-red-500" />
-              <h2 className="text-xl font-semibold text-neutral-900">Your Wishlist</h2>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="p-2 bg-gradient-to-r from-red-400 to-pink-500 rounded-xl pulsing">
+                <Heart className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="section-header flex items-center gap-2 mb-0">
+                💖 Your Saved Vibes
+              </h2>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
               {wishlistItems.map((item) => (
-                <div key={item._id} className="card-hover group relative">
+                <div key={item._id} className="glass-card group relative hover:shadow-neon transition-all duration-300">
                   <div className="aspect-square overflow-hidden rounded-xl mb-3">
                     <img
                       src={item.image || ''}
