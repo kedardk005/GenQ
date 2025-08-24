@@ -127,100 +127,109 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <Header title="Fashion Search" />
+    <div className="min-h-screen bg-mesh">
+      <Header title="GenQ" />
       
-      <main className="max-w-3xl mx-auto px-6 py-8 space-y-8">
+      <main className="max-w-4xl mx-auto px-6 py-8 space-y-8">
+        {/* Welcome Banner */}
+        <div className="text-center mb-8">
+          <h1 className="genq-logo text-6xl mb-4">GenQ</h1>
+          <p className="text-xl font-semibold text-neutral-700 mb-2">🔥 Your AI Fashion Discovery Platform 🔥</p>
+          <p className="text-neutral-600 font-medium">Search • Style • Slay • Repeat</p>
+        </div>
+
         {/* Search Card */}
-        <div className="card">
-          <h2 className="text-xl font-semibold text-neutral-900 mb-6">Find Your Style</h2>
+        <div className="glass-card">
+          <h2 className="section-header flex items-center gap-2">
+            🔮 Find Your Perfect Vibe
+          </h2>
           
           <div className="space-y-4">
             {/* Text Search */}
             <div>
-              <label htmlFor="search-text" className="block text-sm font-medium text-neutral-700 mb-2">
-                Search by description
+              <label htmlFor="search-text" className="block text-sm font-bold text-neutral-800 mb-3">
+                💬 Describe Your Dream Look
               </label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-500" />
                 <input
                   type="text"
                   id="search-text"
                   value={searchData.text}
                   onChange={(e) => setSearchData(prev => ({ ...prev, text: e.target.value }))}
-                  className="input-field pl-10"
-                  placeholder="e.g., red summer dress, casual sneakers..."
+                  className="input-field pl-12 font-medium text-lg"
+                  placeholder="vintage Y2K top, cottagecore dress, dark academia vibes..."
                 />
               </div>
             </div>
 
             {/* Image Upload */}
             <div>
-              <label htmlFor="image-upload" className="block text-sm font-medium text-neutral-700 mb-2">
-                Upload an image
+              <label htmlFor="image-upload" className="block text-sm font-bold text-neutral-800 mb-3">
+                📷 Drop Your Inspo Photo
               </label>
               <div className="relative">
-                <Upload className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                <Upload className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-500" />
                 <input
                   type="file"
                   id="image-upload"
                   accept="image/*"
                   onChange={handleFileChange}
-                  className="input-field pl-10 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
+                  className="input-field pl-12 font-medium file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-gradient-to-r file:from-primary-100 file:to-accent-100 file:text-primary-700 hover:file:from-primary-200 hover:file:to-accent-200 transition-all duration-300"
                 />
               </div>
             </div>
 
             {/* Image URL */}
             <div>
-              <label htmlFor="image-url" className="block text-sm font-medium text-neutral-700 mb-2">
-                Or provide image URL
+              <label htmlFor="image-url" className="block text-sm font-bold text-neutral-800 mb-3">
+                🔗 Or Paste Image Link
               </label>
               <div className="relative">
-                <Link className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-neutral-400" />
+                <Link className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-500" />
                 <input
                   type="url"
                   id="image-url"
                   value={searchData.imageUrl}
                   onChange={handleImageUrlChange}
-                  className="input-field pl-10"
-                  placeholder="https://example.com/image.jpg"
+                  className="input-field pl-12 font-medium"
+                  placeholder="https://pinterest.com/your-inspo-pic.jpg"
                 />
               </div>
             </div>
 
             {/* Platform Selector */}
             <div>
-              <label htmlFor="platform" className="block text-sm font-medium text-neutral-700 mb-2">
-                Platform
+              <label htmlFor="platform" className="block text-sm font-bold text-neutral-800 mb-3">
+                🛍️ Where to Shop?
               </label>
               <select
                 id="platform"
                 value={searchData.platform}
                 onChange={(e) => setSearchData(prev => ({ ...prev, platform: e.target.value as Platform }))}
-                className="input-field"
+                className="input-field font-semibold text-lg"
               >
-                <option value="google_shopping">Google Shopping</option>
-                <option value="myntra">Myntra</option>
-                <option value="amazon">Amazon</option>
-                <option value="flipkart">Flipkart</option>
+                <option value="google_shopping">🌍 Google Shopping (Global)</option>
+                <option value="myntra">👗 Myntra (Trendy)</option>
+                <option value="amazon">📦 Amazon (Everything)</option>
+                <option value="flipkart">🛍️ Flipkart (Local)</option>
               </select>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3 pt-4">
+            <div className="flex gap-4 pt-6">
               <button
                 onClick={handleSearch}
                 disabled={loading}
-                className="btn-primary flex-1"
+                className="btn-primary flex-1 text-lg font-bold py-4 transform hover:scale-105 transition-all duration-300"
               >
-                {loading ? 'Searching...' : 'Search'}
+                {loading ? '🔍 Searching...' : '🔍 Find My Fit'}
               </button>
               <button
                 onClick={handleClear}
-                className="btn-secondary"
+                className="btn-secondary px-6 font-bold"
               >
-                Clear
+                🗑️ Clear
               </button>
             </div>
           </div>
@@ -228,9 +237,13 @@ export default function Home() {
 
         {/* Trending Section */}
         <div>
-          <div className="flex items-center gap-2 mb-6">
-            <TrendingUp className="w-5 h-5 text-primary-700" />
-            <h2 className="text-xl font-semibold text-neutral-900">Trending Now</h2>
+          <div className="flex items-center gap-3 mb-8">
+            <div className="p-2 bg-gradient-to-r from-neon-green to-neon-cyan rounded-xl">
+              <TrendingUp className="w-6 h-6 text-black" />
+            </div>
+            <h2 className="section-header flex items-center gap-2 mb-0">
+              🔥 What's Hot RN
+            </h2>
           </div>
           <ProductGrid 
             products={trendingProducts} 
@@ -242,13 +255,17 @@ export default function Home() {
         {/* Wishlist Preview */}
         {wishlistItems.length > 0 && (
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <Heart className="w-5 h-5 text-red-500" />
-              <h2 className="text-xl font-semibold text-neutral-900">Your Wishlist</h2>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="p-2 bg-gradient-to-r from-red-400 to-pink-500 rounded-xl pulsing">
+                <Heart className="w-6 h-6 text-white" />
+              </div>
+              <h2 className="section-header flex items-center gap-2 mb-0">
+                💖 Your Saved Vibes
+              </h2>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
               {wishlistItems.slice(0, 4).map((item) => (
-                <div key={item._id} className="card-hover group relative">
+                <div key={item._id} className="glass-card group relative hover:shadow-neon transition-all duration-300">
                   <div className="aspect-square overflow-hidden rounded-xl mb-3">
                     <img
                       src={item.image || ''}
