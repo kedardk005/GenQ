@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Filter, SortAsc, SortDesc } from 'lucide-react';
+import { Filter } from 'lucide-react';
 import { Header } from '../components/Header';
 import { ProductGrid } from '../components/ProductGrid';
-import { api } from '../utils/api';
+// import { api } from '../utils/api'; // not used currently
 import { Product, SearchResponse, SearchFilters } from '../types';
 import toast from 'react-hot-toast';
 
@@ -72,30 +72,30 @@ export default function Result() {
     }
 
     // Color filter
-    if (filters.colors.length > 0) {
+    if (filters.colors && filters.colors.length > 0) {
       filtered = filtered.filter(product => {
         const productColors = extractColors(product.title);
-        return filters.colors.some(color => 
+        return filters.colors!.some(color =>
           productColors.some(pc => pc.toLowerCase().includes(color.toLowerCase()))
         );
       });
     }
 
     // Size filter
-    if (filters.sizes.length > 0) {
+    if (filters.sizes && filters.sizes.length > 0) {
       filtered = filtered.filter(product => {
         const productSizes = extractSizes(product.title);
-        return filters.sizes.some(size => 
+        return filters.sizes!.some(size =>
           productSizes.some(ps => ps.toLowerCase().includes(size.toLowerCase()))
         );
       });
     }
 
     // Brand filter
-    if (filters.brands.length > 0) {
+    if (filters.brands && filters.brands.length > 0) {
       filtered = filtered.filter(product => {
         const productBrand = extractBrand(product.title);
-        return filters.brands.some(brand => 
+        return filters.brands!.some(brand =>
           productBrand.toLowerCase().includes(brand.toLowerCase())
         );
       });
@@ -280,13 +280,14 @@ export default function Result() {
                     <button
                       key={color}
                       onClick={() => {
-                        const newColors = filters.colors.includes(color)
-                          ? filters.colors.filter(c => c !== color)
-                          : [...filters.colors, color];
+                        const currentColors = filters.colors || [];
+                        const newColors = currentColors.includes(color)
+                          ? currentColors.filter(c => c !== color)
+                          : [...currentColors, color];
                         handleFilterChange('colors', newColors);
                       }}
                       className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 ${
-                        filters.colors.includes(color)
+                        (filters.colors || []).includes(color)
                           ? 'bg-primary-950 text-white'
                           : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
                       }`}
@@ -307,13 +308,14 @@ export default function Result() {
                     <button
                       key={size}
                       onClick={() => {
-                        const newSizes = filters.sizes.includes(size)
-                          ? filters.sizes.filter(s => s !== size)
-                          : [...filters.sizes, size];
+                        const currentSizes = filters.sizes || [];
+                        const newSizes = currentSizes.includes(size)
+                          ? currentSizes.filter(s => s !== size)
+                          : [...currentSizes, size];
                         handleFilterChange('sizes', newSizes);
                       }}
                       className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 ${
-                        filters.sizes.includes(size)
+                        (filters.sizes || []).includes(size)
                           ? 'bg-primary-950 text-white'
                           : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
                       }`}
@@ -332,7 +334,7 @@ export default function Result() {
                 <input
                   type="text"
                   placeholder="Enter brand names (comma separated)"
-                  value={filters.brands.join(', ')}
+                  value={(filters.brands || []).join(', ')}
                   onChange={(e) => {
                     const brands = e.target.value.split(',').map(b => b.trim()).filter(b => b);
                     handleFilterChange('brands', brands);
