@@ -25,36 +25,31 @@ const app = express();
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
-// Serve static frontend
+// Serve React frontend
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve React build files
+app.use(express.static(path.join(__dirname, 'frontend', 'dist')));
 
 // Static for uploaded files
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 app.use('/uploads', express.static(uploadsDir));
 
-// Gate: if not authenticated, redirect to login for main app pages (using cookie)
+// Helper to get token from cookie (still needed for API auth)
 function getCookieToken(req) {
   const raw = req.headers.cookie || '';
   const parts = raw.split(';').map(s => s.trim());
   for (const p of parts) { if (p.startsWith('token=')) return decodeURIComponent(p.slice(6)); }
   return null;
 }
-app.get(['/', '/index.html', '/ootd.html', '/result.html'], (req, res, next) => {
-  try {
-    const token = getCookieToken(req);
-    if (!token) return res.redirect('/login.html');
-    jwt.verify(token, JWT_SECRET); // throws if invalid
-    return next();
-  } catch {
-    return res.redirect('/login.html');
-  }
-});
+
+// Authentication will be handled by React frontend
+// No more server-side redirects needed
 
 // Public config for frontend initialization (e.g., Google Client ID)
 app.get('/config', (req, res) => {
@@ -795,6 +790,23 @@ app.post('/chat', async (req, res) => {
   } catch (e) {
     console.error('Error in /chat:', e);
     return res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
+// Catch-all handler: send back React's index.html file for any non-API routes
+app.get('*', (req, res) => {
+  // Skip API routes
+  if (req.path.startsWith('/api/') || req.path.startsWith('/auth/') || req.path.startsWith('/uploads/') ||
+      req.path.startsWith('/search') || req.path.startsWith('/trending') || req.path.startsWith('/wishlist') ||
+      req.path.startsWith('/ootd') || req.path.startsWith('/chat') || req.path.startsWith('/config')) {
+    return res.status(404).json({ error: 'API route not found' });
+  }
+
+  const indexPath = path.join(__dirname, 'frontend', 'dist', 'index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(404).send('Frontend build not found. Please run: cd frontend && npm run build');
   }
 });
 
