@@ -11,7 +11,7 @@ export default function Ootd() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [ootdLoading, setOotdLoading] = useState(true);
-  const [wishlistLoading] = useState(true);
+  const [, setWishlistLoading] = useState(true);
   
   const [uploadData, setUploadData] = useState({
     caption: '',
