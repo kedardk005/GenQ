@@ -1,5 +1,7 @@
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
+import { SkeletonCard, ShimmerEffect } from './LoadingAnimations';
+import { useStaggeredAnimation } from '../hooks/useScrollAnimation';
 
 interface ProductGridProps {
   products: Product[];
@@ -14,17 +16,21 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
   showSaveButton = true,
   loading = false 
 }) => {
+  const { ref: gridRef, visibleItems } = useStaggeredAnimation(products.length, 100);
+
   if (loading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {Array.from({ length: 8 }).map((_, index) => (
-          <div key={index} className="card animate-pulse">
-            <div className="aspect-square bg-neutral-200 rounded-xl mb-4"></div>
-            <div className="space-y-2">
-              <div className="h-4 bg-neutral-200 rounded"></div>
-              <div className="h-6 bg-neutral-200 rounded w-1/2"></div>
-              <div className="h-3 bg-neutral-200 rounded w-1/3"></div>
-            </div>
+          <div 
+            key={index} 
+            className={`transition-all duration-500 ease-out ${
+              visibleItems.has(index) ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-4 scale-95'
+            }`}
+          >
+            <ShimmerEffect>
+              <SkeletonCard />
+            </ShimmerEffect>
           </div>
         ))}
       </div>
@@ -33,27 +39,43 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
 
   if (products.length === 0) {
     return (
-      <div className="text-center py-12">
-        <div className="text-neutral-400 mb-4">
-          <svg className="w-16 h-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
+      <div className="text-center py-16 slide-in-up">
+        <div className="relative inline-block mb-6">
+          <div className="text-primary-300 mb-4">
+            <svg className="w-20 h-20 mx-auto animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-400 to-accent-400 blur-3xl opacity-20 animate-pulse" />
         </div>
-        <h3 className="text-lg font-medium text-neutral-900 mb-2">No products found</h3>
-        <p className="text-neutral-500">Try adjusting your search criteria or filters.</p>
+        <h3 className="text-2xl font-bold text-neutral-800 mb-3">No products found 😔</h3>
+        <p className="text-lg text-neutral-600 font-medium">Try adjusting your search criteria or filters!</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {products.map((product, index) => (
-        <ProductCard
+        <div
           key={`${product.title}-${index}`}
-          product={product}
-          onSave={onProductSave}
-          showSaveButton={showSaveButton}
-        />
+          className={`transition-all duration-500 ease-out transform ${
+            visibleItems.has(index) 
+              ? 'opacity-100 translate-y-0 scale-100' 
+              : 'opacity-0 translate-y-8 scale-95'
+          }`}
+          style={{ 
+            transitionDelay: `${Math.min(index * 100, 1000)}ms` 
+          }}
+        >
+          <ShimmerEffect>
+            <ProductCard
+              product={product}
+              onSave={onProductSave}
+              showSaveButton={showSaveButton}
+            />
+          </ShimmerEffect>
+        </div>
       ))}
     </div>
   );

@@ -1,4 +1,4 @@
-import { LogOut, ArrowLeft } from 'lucide-react';
+import { LogOut, ArrowLeft, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { auth } from '../utils/auth';
 import toast from 'react-hot-toast';
@@ -21,9 +21,9 @@ export const Header: React.FC<HeaderProps> = ({
   const handleLogout = async () => {
     try {
       await auth.logout();
-      toast.success('Logged out successfully');
+      toast.success('See you later! ✨');
     } catch (error) {
-      toast.error('Failed to logout');
+      toast.error('Oops, something went wrong! 😅');
     }
   };
 
@@ -32,28 +32,37 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="bg-white border-b border-neutral-200 px-6 py-4">
-      <div className="max-w-3xl mx-auto flex items-center justify-between">
+    <header className="bg-white/10 backdrop-blur-lg border-b border-white/20 px-6 py-6 sticky top-0 z-50">
+      <div className="max-w-4xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-4">
           {showBack && (
             <button
               onClick={handleBack}
-              className="p-2 hover:bg-neutral-100 rounded-xl transition-colors duration-200"
+              className="p-3 hover:bg-white/20 rounded-2xl transition-all duration-300 group"
               aria-label="Go back"
             >
-              <ArrowLeft className="w-5 h-5 text-neutral-600" />
+              <ArrowLeft className="w-5 h-5 text-neutral-700 group-hover:text-primary-600 transition-colors duration-200" />
             </button>
           )}
-          <h1 className="text-2xl font-bold text-neutral-900">{title}</h1>
+          <div className="flex items-center gap-3">
+            {title === 'GenQ' ? (
+              <h1 className="genq-logo text-3xl">{title}</h1>
+            ) : (
+              <>
+                <Sparkles className="w-6 h-6 text-primary-500" />
+                <h1 className="text-2xl font-bold text-neutral-800">{title}</h1>
+              </>
+            )}
+          </div>
         </div>
         
         {showLogout && (
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-2 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-colors duration-200"
+            className="flex items-center gap-3 px-6 py-3 text-neutral-700 hover:text-primary-600 bg-white/20 hover:bg-white/30 rounded-2xl transition-all duration-300 font-semibold group"
           >
-            <LogOut className="w-4 h-4" />
-            <span className="font-medium">Logout</span>
+            <LogOut className="w-4 h-4 group-hover:rotate-12 transition-transform duration-200" />
+            <span>Peace out! ✌️</span>
           </button>
         )}
       </div>

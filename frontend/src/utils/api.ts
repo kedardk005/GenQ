@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE || window.location.origin;
+const API_BASE = (import.meta as any).env?.VITE_API_BASE || window.location.origin;
 
 export const getToken = (): string | null => {
   try {
@@ -11,9 +11,9 @@ export const getToken = (): string | null => {
 export const api = async (path: string, options: RequestInit = {}): Promise<any> => {
   const token = getToken();
   const url = `${API_BASE}${path}`;
-  
-  const headers: HeadersInit = {
-    ...options.headers,
+
+  const headers: Record<string, string> = {
+    ...(options.headers as Record<string, string> || {}),
   };
 
   // Add Authorization header unless body is FormData
