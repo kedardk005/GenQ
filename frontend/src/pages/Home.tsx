@@ -11,7 +11,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [trendingLoading, setTrendingLoading] = useState(true);
-  const [wishlistLoading, setWishlistLoading] = useState(true);
+  const [, setWishlistLoading] = useState(true);
   
   const [searchData, setSearchData] = useState({
     text: '',
