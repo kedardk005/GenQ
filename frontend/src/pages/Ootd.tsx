@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Upload, Camera, Trash2, ShoppingBag, Heart } from 'lucide-react';
+import { Camera, Trash2, ShoppingBag, Heart } from 'lucide-react';
 import { Header } from '../components/Header';
-import { ProductGrid } from '../components/ProductGrid';
+// import { ProductGrid } from '../components/ProductGrid'; // not used currently
 import { api } from '../utils/api';
-import { Ootd, Platform, WishlistItem } from '../types';
+import { type Ootd, Platform, WishlistItem } from '../types';
 import toast from 'react-hot-toast';
 
 export default function Ootd() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [ootdLoading, setOotdLoading] = useState(true);
-  const [wishlistLoading, setWishlistLoading] = useState(true);
+  const [wishlistLoading] = useState(true);
   
   const [uploadData, setUploadData] = useState({
     caption: '',
