@@ -4,6 +4,7 @@ import { Search, Upload, Link, TrendingUp, Heart, Sparkles, Zap } from 'lucide-r
 import { Header } from '../components/Header';
 import { ProductGrid } from '../components/ProductGrid';
 import { FloatingElements, LoadingSpinner, SkeletonCard, ShimmerEffect, PulsingGradient } from '../components/LoadingAnimations';
+import { ModernCard, ModernButton, InteractiveBackground, NeonGlow } from '../components/VisualEnhancements';
 import { useScrollAnimation, useStaggeredAnimation } from '../hooks/useScrollAnimation';
 import { api } from '../utils/api';
 import { Product, Platform, TrendingResponse, WishlistItem } from '../types';
@@ -136,7 +137,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-mesh relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
+      <InteractiveBackground />
       <FloatingElements />
       <Header title="GenQ" />
       
@@ -169,8 +171,8 @@ export default function Home() {
             searchVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <PulsingGradient>
-            <div className={`glass-card relative overflow-hidden ${
+          <NeonGlow intensity="medium">
+            <ModernCard variant="glass" className={`relative overflow-hidden ${
               isSearchFocused ? 'scale-105 shadow-2xl shadow-primary-500/30' : ''
             } transition-all duration-500 ease-out`}>
               <h2 className="section-header flex items-center gap-2 mb-6">
@@ -260,10 +262,12 @@ export default function Home() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-4 pt-8 slide-in-up stagger-5">
-                  <button
+                  <ModernButton
+                    variant="primary"
+                    size="lg"
                     onClick={handleSearch}
                     disabled={loading}
-                    className="btn-primary flex-1 text-lg font-bold py-4 relative overflow-hidden group"
+                    className="flex-1"
                   >
                     <span className={`flex items-center justify-center gap-2 transition-all duration-300 ${
                       loading ? 'opacity-50' : ''
@@ -280,20 +284,22 @@ export default function Home() {
                         </>
                       )}
                     </span>
-                  </button>
-                  <button
+                  </ModernButton>
+                  <ModernButton
+                    variant="glass"
+                    size="lg"
                     onClick={handleClear}
-                    className="btn-secondary px-6 font-bold group"
+                    className="px-6 group"
                   >
                     <span className="flex items-center gap-2">
                       <span className="group-hover:rotate-12 transition-transform duration-300">🗑️</span>
                       <span>Clear</span>
                     </span>
-                  </button>
+                  </ModernButton>
                 </div>
               </div>
-            </div>
-          </PulsingGradient>
+            </ModernCard>
+          </NeonGlow>
         </div>
 
         {/* Trending Section */}
@@ -347,11 +353,12 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
               {wishlistItems.slice(0, 4).map((item, index) => (
-                <div 
-                  key={item._id} 
-                  className={`glass-card group relative hover:shadow-neon transition-all duration-500 ease-out transform hover:scale-105 hover:-translate-y-2 slide-in-up`}
+                <div
+                  key={item._id}
+                  className={`group relative transition-all duration-500 ease-out transform hover:scale-105 hover:-translate-y-2 slide-in-up`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
+                  <ModernCard variant="glass" hover={true} className="h-full">
                   <div className="aspect-square overflow-hidden rounded-xl mb-3">
                     <img
                       src={item.image || ''}
@@ -379,6 +386,7 @@ export default function Home() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
+                  </ModernCard>
                 </div>
               ))}
             </div>
