@@ -210,10 +210,11 @@ export default function Result() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:from-primary-600 hover:to-accent-600 rounded-2xl transition-all duration-300 font-bold transform hover:scale-105"
+              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:from-primary-600 hover:to-accent-600 rounded-2xl transition-all duration-300 font-bold transform hover:scale-105 hover:shadow-xl hover:shadow-primary-500/30 relative overflow-hidden group"
             >
-              <Filter className="w-4 h-4" />
-              <span>🎛️ Filters</span>
+              <Filter className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
+              <span className="relative z-10">🎛️ Filters</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000"></div>
             </button>
             
             {/* Sort */}
@@ -290,13 +291,14 @@ export default function Result() {
                           : [...currentColors, color];
                         handleFilterChange('colors', newColors);
                       }}
-                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 ${
+                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 hover:shadow-lg relative overflow-hidden group ${
                         (filters.colors || []).includes(color)
                           ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-neon'
                           : 'bg-white/50 text-neutral-700 hover:bg-white/70 border-2 border-white/30'
                       }`}
                     >
-                      {color}
+                      <span className="relative z-10">{color}</span>
+                      <div className="absolute inset-0 bg-gradient-to-r from-primary-400/20 to-accent-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </button>
                   ))}
                 </div>
@@ -318,13 +320,14 @@ export default function Result() {
                           : [...currentSizes, size];
                         handleFilterChange('sizes', newSizes);
                       }}
-                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 ${
+                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 hover:shadow-lg hover:rotate-3 relative overflow-hidden group ${
                         (filters.sizes || []).includes(size)
                           ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-neon'
                           : 'bg-white/50 text-neutral-700 hover:bg-white/70 border-2 border-white/30'
                       }`}
                     >
-                      {size}
+                      <span className="relative z-10">{size}</span>
+                      <div className="absolute inset-0 bg-gradient-to-r from-primary-400/20 to-accent-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </button>
                   ))}
                 </div>
