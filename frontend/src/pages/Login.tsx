@@ -24,7 +24,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [isSignup, setIsSignup] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [googleClientId, setGoogleClientId] = useState<string>('');
+  const [, setGoogleClientId] = useState<string>('');
   
   const [formData, setFormData] = useState({
     email: '',
