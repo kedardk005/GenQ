@@ -163,13 +163,13 @@ export default function Result() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-neutral-50">
-        <Header title="Search Results" showBack />
-        <div className="max-w-3xl mx-auto px-6 py-8">
-          <div className="animate-pulse space-y-6">
-            <div className="card">
-              <div className="h-6 bg-neutral-200 rounded w-1/3 mb-4"></div>
-              <div className="h-4 bg-neutral-200 rounded w-1/2"></div>
+      <div className="min-h-screen bg-mesh">
+        <Header title="🔍 Search Results" showBack />
+        <div className="max-w-4xl mx-auto px-6 py-8">
+          <div className="animate-pulse space-y-8">
+            <div className="glass-card">
+              <div className="h-8 bg-white/30 rounded-2xl w-1/3 mb-6"></div>
+              <div className="h-6 bg-white/20 rounded-xl w-1/2"></div>
             </div>
             <ProductGrid products={[]} loading={true} />
           </div>
@@ -183,35 +183,37 @@ export default function Result() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50">
-      <Header title="Search Results" showBack />
+    <div className="min-h-screen bg-mesh">
+      <Header title="🔍 Search Results" showBack />
       
-      <main className="max-w-3xl mx-auto px-6 py-8 space-y-6">
+      <main className="max-w-4xl mx-auto px-6 py-8 space-y-8">
         {/* Search Details Card */}
-        <div className="card">
-          <h2 className="text-xl font-semibold text-neutral-900 mb-4">Search Details</h2>
-          <div className="space-y-2">
-            <p className="text-neutral-600">
-              <span className="font-medium">Query:</span> {searchResults.query}
+        <div className="glass-card">
+          <h2 className="section-header flex items-center gap-2 mb-0">
+            ✨ Your Search Results
+          </h2>
+          <div className="space-y-3 bg-white/20 rounded-2xl p-4">
+            <p className="text-neutral-800 font-medium">
+              <span className="font-bold text-primary-600">💭 Query:</span> <span className="font-mono text-sm bg-white/30 px-2 py-1 rounded">{searchResults.query}</span>
             </p>
-            <p className="text-neutral-600">
-              <span className="font-medium">Platform:</span> {searchResults.platform}
+            <p className="text-neutral-800 font-medium">
+              <span className="font-bold text-accent-600">🛍️ Platform:</span> <span className="capitalize font-bold text-primary-700">{searchResults.platform}</span>
             </p>
-            <p className="text-neutral-600">
-              <span className="font-medium">Results:</span> {filteredProducts.length} products
+            <p className="text-neutral-800 font-medium">
+              <span className="font-bold text-neon-green">🎯 Found:</span> <span className="font-bold text-lg text-primary-600">{filteredProducts.length}</span> perfect matches
             </p>
           </div>
         </div>
 
         {/* Filters and Results Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-center gap-4 justify-between">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 px-4 py-2 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-colors duration-200"
+              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:from-primary-600 hover:to-accent-600 rounded-2xl transition-all duration-300 font-bold transform hover:scale-105"
             >
               <Filter className="w-4 h-4" />
-              <span className="font-medium">Filters</span>
+              <span>🎛️ Filters</span>
             </button>
             
             {/* Sort */}
@@ -222,29 +224,31 @@ export default function Result() {
                 handleFilterChange('sortBy', sortBy);
                 handleFilterChange('sortOrder', sortOrder);
               }}
-              className="px-3 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="px-4 py-3 bg-white/80 backdrop-blur-sm border-2 border-primary-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-primary-400 font-semibold"
             >
-              <option value="date-desc">Newest First</option>
-              <option value="date-asc">Oldest First</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="date-desc">🆕 Newest First</option>
+              <option value="date-asc">⏰ Oldest First</option>
+              <option value="price-asc">💰 Price: Low to High</option>
+              <option value="price-desc">💎 Price: High to Low</option>
             </select>
           </div>
 
           {Object.values(filters).some(v => v !== undefined && v !== 'date' && v !== 'desc' && (Array.isArray(v) ? v.length > 0 : true)) && (
             <button
               onClick={clearFilters}
-              className="text-sm text-primary-700 hover:text-primary-900 font-medium"
+              className="px-4 py-2 bg-red-100 text-red-600 hover:bg-red-200 hover:text-red-700 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105"
             >
-              Clear Filters
+              🗑️ Clear All
             </button>
           )}
         </div>
 
         {/* Filters Panel */}
         {showFilters && (
-          <div className="card">
-            <h3 className="text-lg font-semibold text-neutral-900 mb-4">Filters</h3>
+          <div className="glass-card">
+            <h3 className="section-header flex items-center gap-2 mb-0">
+              🎨 Customize Your Search
+            </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Price Range */}
@@ -272,10 +276,10 @@ export default function Result() {
 
               {/* Colors */}
               <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-2">
-                  Colors
+                <label className="block text-sm font-bold text-neutral-800 mb-3">
+                  🎨 Colors
                 </label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {['red', 'blue', 'green', 'black', 'white', 'pink'].map(color => (
                     <button
                       key={color}
@@ -286,10 +290,10 @@ export default function Result() {
                           : [...currentColors, color];
                         handleFilterChange('colors', newColors);
                       }}
-                      className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 ${
+                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 ${
                         (filters.colors || []).includes(color)
-                          ? 'bg-primary-950 text-white'
-                          : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                          ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-neon'
+                          : 'bg-white/50 text-neutral-700 hover:bg-white/70 border-2 border-white/30'
                       }`}
                     >
                       {color}
@@ -300,10 +304,10 @@ export default function Result() {
 
               {/* Sizes */}
               <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-2">
-                  Sizes
+                <label className="block text-sm font-bold text-neutral-800 mb-3">
+                  📏 Sizes
                 </label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => (
                     <button
                       key={size}
@@ -314,10 +318,10 @@ export default function Result() {
                           : [...currentSizes, size];
                         handleFilterChange('sizes', newSizes);
                       }}
-                      className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 ${
+                      className={`px-4 py-2 rounded-2xl text-sm font-bold transition-all duration-300 transform hover:scale-105 ${
                         (filters.sizes || []).includes(size)
-                          ? 'bg-primary-950 text-white'
-                          : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                          ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-neon'
+                          : 'bg-white/50 text-neutral-700 hover:bg-white/70 border-2 border-white/30'
                       }`}
                     >
                       {size}
