@@ -2,6 +2,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PageTransition, FadeTransition } from './components/PageTransition';
+import { ScrollProgressBar, SmoothScrollWrapper, FloatingScrollElements } from './components/ScrollEffects';
 import Login from './pages/Login';
 import Home from './pages/Home';
 import Result from './pages/Result';
@@ -61,7 +62,11 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <SmoothScrollWrapper>
+        <ScrollProgressBar />
+        <FloatingScrollElements />
+        <AppContent />
+      </SmoothScrollWrapper>
     </AuthProvider>
   );
 }
